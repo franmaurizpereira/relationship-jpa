@@ -6,6 +6,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.franmauriz.relactionsbd.apprelactions.entities.Address;
 import com.franmauriz.relactionsbd.apprelactions.entities.Client;
 import com.franmauriz.relactionsbd.apprelactions.entities.Invoice;
 import com.franmauriz.relactionsbd.apprelactions.repositories.ClientRepository;
@@ -25,7 +26,7 @@ public class ApprelactionsApplication implements CommandLineRunner{
 
 	@Override
 	public void run(String... args) throws Exception {
-		manytoone();
+		onetomany();
 		
 	}
 
@@ -41,4 +42,15 @@ public class ApprelactionsApplication implements CommandLineRunner{
 		System.out.println(invoicebd);
 	}
 
+	@Transactional
+	public void onetomany(){
+		Client client = new Client("Tails","The fox");
+
+		Address address1 = new Address("Street False",123);
+		Address address2 = new Address("Street Real",67);
+		client.getAddresses().add(address1);
+		client.getAddresses().add(address2);
+		Client clientLog = clientRepo.save(client);
+		System.out.println(clientLog);
+	}
 }
