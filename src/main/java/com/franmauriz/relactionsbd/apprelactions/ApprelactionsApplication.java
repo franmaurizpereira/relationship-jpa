@@ -4,6 +4,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.franmauriz.relactionsbd.apprelactions.entities.Client;
 import com.franmauriz.relactionsbd.apprelactions.entities.Invoice;
@@ -28,6 +29,7 @@ public class ApprelactionsApplication implements CommandLineRunner{
 		
 	}
 
+	@Transactional
 	public void manytoone(){
 		Client client = new Client("Cratos","Calvo");
 		clientRepo.save(client);

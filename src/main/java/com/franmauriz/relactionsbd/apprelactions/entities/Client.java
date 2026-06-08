@@ -2,11 +2,15 @@ package com.franmauriz.relactionsbd.apprelactions.entities;
 
 
 
+import java.util.ArrayList;
+import java.util.List;
+
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 @Entity
@@ -20,10 +24,15 @@ public class Client {
     private String name;
     private String lastname;
 
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Address> addresses;
+
     public Client() {
+        addresses = new ArrayList<>();
     }
 
     public Client(String name, String lastname) {
+        this();
         this.name = name;
         this.lastname = lastname;
     }
@@ -50,6 +59,14 @@ public class Client {
     @Override
     public String toString() {
         return "Client [id=" + id + ", name=" + name + ", lastname=" + lastname + "]";
+    }
+
+    public List<Address> getAddresses() {
+        return addresses;
+    }
+
+    public void setAddresses(List<Address> addresses) {
+        this.addresses = addresses;
     }
 
     
