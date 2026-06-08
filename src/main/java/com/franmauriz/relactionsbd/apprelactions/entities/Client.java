@@ -10,8 +10,11 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
 
 @Entity
 @Table(name="clients")
@@ -25,6 +28,11 @@ public class Client {
     private String lastname;
 
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinTable(
+        name="clients_addresses",
+        joinColumns = @JoinColumn(name="client_id"),
+        inverseJoinColumns = @JoinColumn(name="address_id"),
+        uniqueConstraints = @UniqueConstraint(columnNames = {"address_id"}))
     private List<Address> addresses;
 
     public Client() {
