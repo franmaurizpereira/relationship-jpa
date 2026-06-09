@@ -77,18 +77,25 @@ public class ApprelactionsApplication implements CommandLineRunner{
 
 	@Transactional
 	public void deleteaddress(){
-		Optional<Client> client = clientRepo.findById(1L);
-		System.out.println(client);
+		Client client = new Client("Spiro","Dragons");
+		
+		Address address1 = new Address("Street madriguera",122);
+		Address address2 = new Address("Street House donust",125);
 
-		client.ifPresent(c -> {
-			Address address1 = new Address("Street madriguera",122);
-			Address address2 = new Address("Street House donust",125);
-			c.setAddresses(Arrays.asList(address1,address2));
-			clientRepo.save(c);
-			System.out.println(c);
-			c.getAddresses().remove(address1);
-			clientRepo.save(c);
-			System.out.println(c);
+		client.setAddresses(Arrays.asList(address1,address2));
+		Client cbd = clientRepo.save(client);
+		System.out.println("-".repeat(40));
+		System.out.println(cbd);
+		System.out.println("-".repeat(40));
+		
+		Optional<Client> clientdelete = clientRepo.findById(3L);
+		clientdelete.ifPresent(cl -> {
+			cl.getAddresses().remove(address1);
+			Client cbd2 = clientRepo.save(cl);
+			System.out.println("*".repeat(40));
+			System.out.println(cbd2);
 		});
+		System.out.println("*".repeat(40));
+			
 	}
 }
