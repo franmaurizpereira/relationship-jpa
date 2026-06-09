@@ -33,8 +33,7 @@ public class ApprelactionsApplication implements CommandLineRunner{
 
 	@Override
 	public void run(String... args) throws Exception {
-		deleteaddress();
-		
+		finddeleteaddress();
 	}
 
 	@Transactional
@@ -94,8 +93,29 @@ public class ApprelactionsApplication implements CommandLineRunner{
 			Client cbd2 = clientRepo.save(cl);
 			System.out.println("*".repeat(40));
 			System.out.println(cbd2);
+			System.out.println("*".repeat(40));
 		});
-		System.out.println("*".repeat(40));
-			
+		
+	}
+
+	@Transactional
+	public void finddeleteaddress(){
+		Optional<Client> client = clientRepo.findById(2L);
+		client.ifPresent(clie -> {
+			Address address1 = new Address("Street Happy Hourse",88);
+			Address address2 = new Address("Street Fast Car",63);
+			clie.setAddresses(Arrays.asList(address1,address2));
+			clientRepo.save(clie);
+			System.out.println(clie);
+
+			Optional<Client> clientAddress = clientRepo.findOne(2L);
+			clientAddress.ifPresent(clien -> {
+				clien.getAddresses().removeFirst();
+				Client cc = clientRepo.save(clien);
+				System.out.println(cc);
+			});
+		});
+
+		
 	}
 }
